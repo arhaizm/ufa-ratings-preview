@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; data: https://fonts.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; media-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Куда сходить в Уфе — макет главной</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#201e1b;--line:#837d73;--light-line:#d4d0c8;--accent:#f66646;--muted:#5f574e;--tag:#261b16;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Arial,sans-serif}
+button,a,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{text-underline-offset:4px}
+:focus-visible{outline:3px solid #235bae;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1296px,calc(100% - 56px));margin-inline:auto}
+.mast{border-top:6px solid var(--ink);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.wordmark{font:900 25px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:-.035em}
+.wordmark span{color:#a92c1f}
+.mast a{font-size:13px;font-weight:bold}
+h1,h2,h3,p,figure{margin:0}
+
+
+.results{padding:18px 0 52px}
+.result-bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}
+.result-bar h2{font-size:19px;line-height:1.1}
+.result-bar output{font-size:14px;color:var(--muted);white-space:nowrap}
+.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
+.guide{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line)}
+.guide-head{padding:41px 12px 11px;min-height:133px;display:grid;gap:6px;align-content:start}
+.ribbon{position:absolute;z-index:1;top:9px;left:-5px;display:block;padding:4px 8px;background:var(--accent);color:var(--tag);font:800 12px/1.25 "Arial Narrow",Arial,sans-serif;letter-spacing:.025em;text-transform:uppercase}
+h3{font:900 clamp(21px,2.05vw,30px)/1.03 "Arial Narrow",Arial,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.guide-link{display:block;text-align:left;border:0;padding:0;background:none;font:inherit}
+.guide-link:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-head p{font-size:13px;line-height:1.32;color:var(--muted);max-width:34ch}
+.cover{aspect-ratio:1.62;overflow:hidden;border-top:1px solid var(--line);margin:0;margin-top:auto;background:var(--paint,#e5ded3)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center var(--crop,50%)}
+aside{border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0 16px}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend{padding:0;font-size:15px;font-weight:900;letter-spacing:.025em;text-transform:uppercase;margin:0 0 11px}
+.choices{display:grid;gap:0}
+.choice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-height:39px;border-bottom:1px solid var(--light-line);cursor:pointer}
+.choice input{width:16px;height:16px;margin:0;accent-color:#b53623}
+.choice span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.reset{border:0;background:none;padding:6px 0;margin-top:6px;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#how{border-top:1px solid var(--line);padding:14px 0 24px}
+#how summary, #credits summary{font-weight:bold;cursor:pointer}
+#how p,#credits{max-width:66ch;color:var(--muted);font-size:14px}
+#how p{margin:8px 0 0}
+footer{padding:0 0 32px}
+#credits a{display:inline-block;margin-right:10px}
+#empty{padding:14px 0;color:var(--muted)}
+dialog{border:1px solid var(--ink);background:var(--card);max-width:min(520px,calc(100% - 28px));padding:20px}
+dialog::backdrop{background:#1b1815a8}
+dialog h2{margin:5px 0 12px}
+dialog .quiet{color:var(--muted);font-size:13px;margin-top:10px}
+dialog button{border:1px solid var(--line);background:var(--paper);padding:7px 11px;margin-top:15px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-layout{gap:20px;grid-template-columns:minmax(0,1fr) 184px}}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 24px)}
+ .mast .wrap{min-height:45px}
+ .wordmark{font-size:21px}
+ .catalog-layout{grid-template-columns:1fr;gap:14px}
+ aside{grid-row:1;padding:9px 0 7px;border-top-width:1px}
+ legend{font-size:13px;margin-bottom:2px}
+ .choices{grid-template-columns:1fr 1fr;column-gap:12px}
+ .choice{min-height:37px;font-size:13px}
+ .grid{gap:13px 8px}
+ .guide-head{padding:38px 8px 8px;min-height:111px}
+ .ribbon{left:-2px;font-size:10px;padding-inline:5px}
+ h3{font-size:19px}
+ .guide-head p{font-size:12px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.guide-head{min-height:0}}
+
+.mast{border-top-width:4px}
+.mast .wrap{min-height:69px}
+.wordmark{font:900 clamp(24px,3vw,37px)/.95 Georgia,serif;letter-spacing:-.07em}
+.wordmark span{color:#a92c1f}
+.rubric-nav{border-bottom:1px solid var(--ink)}
+.rubric-nav .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-block:8px}
+.rubric-nav button{border:1px solid transparent;background:none;padding:7px 10px;flex:none;font-size:13px;font-weight:700}
+.rubric-nav button[aria-pressed=true]{background:#e7d7ca;border-color:#d8b7a3}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(320px,40vw,456px);margin-top:20px;display:flex;align-items:center;background:#26352a;color:#fff}
+.hero-photo{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 48%}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#121814dc 0%,#121814a8 44%,#1218142b 100%)}
+.hero-content{width:min(100%,740px);padding:clamp(24px,4vw,62px);padding-right:18px}
+.hero h1{font:700 clamp(43px,6.1vw,88px)/.97 Georgia,serif;letter-spacing:-.065em;text-wrap:balance}
+.hero p{margin-top:13px;font-size:clamp(15px,1.55vw,20px);max-width:37ch;text-wrap:pretty}
+.finder{display:flex;margin-top:19px;max-width:500px;min-width:0;gap:3px;background:var(--card);padding:4px;color:var(--ink)}
+.finder input{flex:1;min-width:0;padding:8px 10px;border:0;background:transparent}
+.finder button{border:0;background:var(--accent);padding:8px 14px;font-size:14px;font-weight:700}
+.photo-credit{margin-top:7px;font-size:12px;color:var(--muted)}
+.results{padding-top:17px}
+.result-bar{padding-block:8px 10px;border-bottom:1px solid var(--line);margin-bottom:15px}
+@media(max-width:650px){.hero{margin-top:12px;min-height:320px}.hero-content{padding-left:16px}.hero-photo{object-position:58% center}.rubric-nav .wrap{gap:3px}.rubric-nav button{padding:6px 8px}.result-bar{margin-bottom:12px}}
+
+</style>
+</head>
+<body><aside data-studio-preview="true" aria-label="Версия для согласования" style="padding:10px 16px;background:#fff4cc;color:#332900;font:14px/1.5 system-ui,sans-serif;text-align:center">Версия для согласования. Заявки не отправляются.</aside>
+<header class="mast"><div class="wrap"><strong class="wordmark">Уфа <span>и</span> окрестности</strong><a href="#how" id="how-link">Как выбираем</a></div></header>
+<nav class="rubric-nav" aria-label="Рубрики"><div class="wrap" id="rubric-nav"></div></nav>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <img class="hero-photo" src="photos-v2/sup.jpg" alt="">
+    <div class="hero-content">
+      <h1 id="title">Куда сходить в Уфе</h1>
+      <p>Заведения и занятия в городе и примерно в часе езды от него.</p>
+      <div class="finder" role="search" aria-label="Поиск по подборкам">
+        <input type="search" id="search" aria-label="Название подборки" placeholder="Например, картинг или каток">
+        <button type="button" id="find">Найти</button>
+      </div>
+    </div>
+  </section>
+  <p class="photo-credit">Фото для макета: прогулка на сапе · <a href="https://www.pexels.com/photo/person-on-paddle-board-on-lake-in-summer-26856574/">Pexels</a></p>
+  <section class="results" id="results" aria-labelledby="results-title">
+    <div class="result-bar"><h2 id="results-title">Подборки</h2><output id="count" aria-live="polite"></output></div>
+    <div class="catalog-layout">
+      <div><div class="grid" id="catalog"></div><p id="empty" hidden>Подборки не нашлись. Попробуйте другой запрос или снимите фильтр.</p></div>
+      <aside aria-label="Фильтры"><fieldset><legend>Рубрики</legend><div class="choices" id="categories"></div></fieldset><button class="reset" id="reset" type="button" hidden>Сбросить выбор</button></aside>
+    </div>
+  </section>
+  <details id="how"><summary>Как составляем рейтинги</summary><p>У каждой подборки свои критерии и их вес. На странице подборки объясняем порядок мест и указываем, как найти заведение или занятие.</p></details>
+  <footer><details id="credits"><summary>Изображения для макета</summary><p>Обложки подборок созданы с помощью генерации изображений и иллюстрируют виды досуга.</p></details></footer>
+</main>
+<dialog id="topic" aria-labelledby="topic-title">
+  <p class="quiet">Предпросмотр подборки</p><h2 id="topic-title"></h2><p id="topic-summary"></p>
+  <p class="quiet">Критерии и рейтинговые места появятся после согласования и проверки.</p>
+  <button type="button" id="topic-close">Закрыть</button>
+</dialog>
+<script>
+const groups={
+  motor:['Моторный отдых','#d7c6a8'],nature:['На природе','#c4d5bf'],
+  winter:['Зимой','#cbdde3'],kids:['С детьми','#edc7a2'],
+  friends:['С друзьями','#d5cddc']
+};
+const topics=[
+  ['motor','Обучение мотокроссу','Где познакомиться с мотокроссом и взять первый урок.','moto'],
+  ['motor','Прогулки на квадроциклах','Где найти маршрут и прокат для выезда за город.','quad'],
+  ['winter','Прогулки на снегоходах','Где выбрать выезд по снежным трассам.','snow'],
+  ['motor','Картинг для новичков','Где проехать первый заезд и познакомиться с трассой.','kart'],
+  ['motor','Прогулки на багги','Где выбрать формат выезда по пересечённой местности.','buggy'],
+  ['motor','Школы контраварийного вождения','Где искать практические занятия для водителей.','defensive-driving'],
+  ['winter','Зимний дрифт с инструктором','Где попробовать управляемый занос на учебной площадке.','winter-drift'],
+  ['nature','Конные прогулки для новичков','Где сесть в седло и выйти на короткий маршрут.','horse'],
+  ['nature','Прогулки на сапах','Где арендовать доску и выйти на воду.','sup'],
+  ['nature','Маршруты для коротких походов рядом с Уфой','Как выбрать маршрут для первой прогулки за городом.','trail'],
+  ['nature','Глэмпинги на выходные','Где остановиться на природе на одну или две ночи.','glamping'],
+  ['winter','Горнолыжные склоны для первого спуска','Где искать учебный склон и прокат снаряжения.','downhill-ski'],
+  ['winter','Тюбинговые горки','Где покататься на тюбинге за городом.','tubing'],
+  ['winter','Открытые катки','Где покататься на воздухе и найти прокат коньков.','ice'],
+  ['winter','Лыжные трассы с прокатом','Где взять беговые лыжи и начать маршрут.','cross-country-ski'],
+  ['kids','Батутные центры','Где выбрать формат посещения с ребёнком.','trampoline'],
+  ['kids','Верёвочные парки','Где искать трассы для разных возрастов и уровня опыта.','ropes'],
+  ['kids','Детские научные музеи и интерактивные выставки','Где ребёнок сможет попробовать экспонаты в действии.','science-museum'],
+  ['kids','Семейные мастер-классы','Где сделать что-то своими руками вместе с ребёнком.','workshop'],
+  ['friends','Квесты для компаний','Где искать квест по размеру команды и сложности.','escape-room'],
+  ['friends','VR-клубы','Где попробовать виртуальную реальность в компании.','vr'],
+  ['friends','Лазертаг','Где устроить командную игру.','laser-tag'],
+  ['friends','Клубы настольных игр','Где найти площадку для игры с друзьями.','board-games']
+];
+const coverPositions={horse:'0%',sup:'15%',glamping:'20%','downhill-ski':'20%',ice:'78%',trampoline:'0%',vr:'20%'};
+const shuffled=[...topics];
+for(let i=shuffled.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+}
+const get=id=>document.getElementById(id);
+get('topic-close').addEventListener('click',()=>get('topic').close());
+const make=(tag,text='',className='')=>{
+  const node=document.createElement(tag);
+  node.textContent=text;
+  node.className=className;
+  return node;
+};
+function card([group,title,summary,photo]){
+  const article=make('article','','guide');
+  const body=make('div','','guide-head');
+  const heading=make('h3');
+  const link=make('button',title,'guide-link');
+  link.type='button';
+  link.addEventListener('click',()=>{
+    get('topic-title').textContent=title;
+    get('topic-summary').textContent=summary;
+    get('topic').showModal();
+  });
+  heading.append(link);
+  body.append(heading,make('p',summary));
+  const figure=make('figure','','cover');
+  figure.style.setProperty('--paint',groups[group][1]);
+  if(coverPositions[photo])figure.style.setProperty('--crop',coverPositions[photo]);
+  figure.setAttribute('aria-hidden','true');
+  const image=make('img');
+  image.src='covers-v6/'+photo+'.jpg';
+  image.alt='';
+  image.width=960;
+  image.height=720;
+  image.loading='lazy';
+  image.decoding='async';
+  image.addEventListener('error',()=>image.remove());
+  figure.append(image);
+  article.append(make('span',groups[group][0],'ribbon'),body,figure);
+  return article;
+}
+const checks=new Map();
+const navigation=new Map();
+function plural(number){
+  const last=number%10;
+  if(number%100>=11&&number%100<=14)return 'подборок';
+  return last===1?'подборка':last>=2&&last<=4?'подборки':'подборок';
+}
+const normalize=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+function update(){
+  const selected=[...checks].filter(([,box])=>box.checked).map(([key])=>key);
+  const query=normalize(get('search').value);
+  const matches=shuffled.filter(row=>normalize(row.slice(1,3).join(' ')).includes(query));
+  const visible=selected.length?matches.filter(row=>selected.includes(row[0])):matches;
+  for(const [key,button] of navigation){
+    const current=key==='all'?selected.length===0:selected.includes(key);
+    button.setAttribute('aria-pressed',String(current));
+  }
+  get('catalog').replaceChildren(...visible.map(card));
+  get('count').textContent=visible.length+' '+plural(visible.length);
+  get('reset').hidden=selected.length===0&&!query;
+  get('empty').hidden=visible.length>0;
+}
+for(const [key,[label]] of Object.entries(groups)){
+  const choice=make('label','','choice');
+  const box=make('input');
+  box.type='checkbox';
+  box.addEventListener('change',update);
+  checks.set(key,box);
+  const count=topics.filter(topic=>topic[0]===key).length;
+  choice.append(box,make('span',label),make('span',String(count)));
+  get('categories').append(choice);
+}
+function showResults(){
+  update();
+  get('results').scrollIntoView({block:'start'});
+}
+for(const [key,label] of [['all','Все подборки'],...Object.entries(groups).map(([key,[group]])=>[key,group])]){
+  const button=make('button',label);
+  button.type='button';
+  button.addEventListener('click',()=>{
+    for(const [id,box] of checks)box.checked=key===id;
+    if(key==='all')get('search').value='';
+    showResults();
+  });
+  navigation.set(key,button);
+  get('rubric-nav').append(button);
+}
+get('search').addEventListener('input',update);
+get('search').addEventListener('keydown',event=>{if(event.key==='Enter')showResults();});
+get('find').addEventListener('click',showResults);
+get('reset').addEventListener('click',()=>{
+  get('search').value='';
+  for(const box of checks.values())box.checked=false;
+  update();
+  checks.values().next().value.focus();
+});
+get('how-link').addEventListener('click',()=>{get('how').open=true;});
+update();
+</script>
+</body>
+</html>
